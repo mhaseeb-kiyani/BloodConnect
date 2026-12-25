@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Donors | BloodConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">BloodConnect</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-register">Become a Donor</a>
+        </nav>
+    </header>
+
+    <!-- Page Heading -->
+    <section class="donor-hero">
+        <h1>Find Blood Donors</h1>
+        <p>Search for blood donors in your city and help save lives.</p>
+    </section>
+
+    <!-- Search Form -->
+    <main class="donor-search-section">
+
+        <div class="donor-search-container">
+
+            <h2>Search for a Donor</h2>
+            <p class="search-description">
+                Select a blood group and enter your city to find donors.
+            </p>
+
+            <form class="donor-search-form"
+                  action="{{ url_for('search') }}"
+                  method="GET">
+
+                <div class="form-group">
+                    <label for="blood_group">Blood Group</label>
+
+                    <select id="blood_group" name="blood_group" required>
+                        <option value="">Select Blood Group</option>
+                        <option value="A+" {% if request.args.get('blood_group') == 'A+' %}selected{% endif %}>A+</option>
+                        <option value="A-" {% if request.args.get('blood_group') == 'A-' %}selected{% endif %}>A-</option>
+                        <option value="B+" {% if request.args.get('blood_group') == 'B+' %}selected{% endif %}>B+</option>
+                        <option value="B-" {% if request.args.get('blood_group') == 'B-' %}selected{% endif %}>B-</option>
+                        <option value="AB+" {% if request.args.get('blood_group') == 'AB+' %}selected{% endif %}>AB+</option>
+                        <option value="AB-" {% if request.args.get('blood_group') == 'AB-' %}selected{% endif %}>AB-</option>
+                        <option value="O+" {% if request.args.get('blood_group') == 'O+' %}selected{% endif %}>O+</option>
+                        <option value="O-" {% if request.args.get('blood_group') == 'O-' %}selected{% endif %}>O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        value="{{ request.args.get('city', '') }}"
+                        placeholder="Enter city name"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="donor-search-btn">
+                    Search Donors
+                </button>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Search Results -->
+    <section class="donor-results-section">
+
+        <div class="results-heading">
+            <h2>Donor Search Results</h2>
+            <p>Matching donor records will appear here.</p>
+        </div>
+
+        <div class="donor-results-message">
+            {% if request.args.get('blood_group') or request.args.get('city') %}
+                {% if donors %}
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Blood Group</th>
+                                    <th>City</th>
+                                    <th>Phone</th>
+                                    <th>Availability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for donor in donors %}
+                                    <tr>
+                                        <td>{{ donor.name }}</td>
+                                        <td>{{ donor.blood_group }}</td>
+                                        <td>{{ donor.city }}</td>
+                                        <td>{{ donor.phone }}</td>
+                                        <td>{{ donor.availability }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-icon">+</div>
+                    <h3>No Matching Donors Found</h3>
+                    <p>Try another blood group or city.</p>
+                {% endif %}
+            {% else %}
+                <div class="empty-icon">+</div>
+                <h3>Ready to Find a Donor?</h3>
+                <p>Enter a blood group and city above.</p>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 BloodConnect | Developed by Group 11</p>
+    </footer>
+
+</body>
+</html>

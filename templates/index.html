@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BloodConnect | Blood Donation Management System</title>
+
+    <!-- Connecting CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="/" class="logo">Blood<span>Connect</span></a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#eligibility">Eligibility</a></li>
+                <li><a href="{{ url_for('search') }}">Find Donors</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">GIVE BLOOD. SAVE LIVES.</p>
+
+            <h1>
+                Donate Blood,<br>
+                <span>Save Someone's Life.</span>
+            </h1>
+
+            <p class="hero-description">
+                Every drop counts. Connect with blood donors
+                and help people in need of blood.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('search') }}" class="primary-btn">
+                    Find Blood Donors
+                </a>
+
+                <a href="{{ url_for('register') }}" class="secondary-btn">
+                    Become a Donor
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Image -->
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85"
+                alt="Blood donor preparing to donate blood"
+            >
+
+            <div class="hero-image-overlay">
+                <span>GIVE BLOOD</span>
+                <h2>Be Someone's Hero</h2>
+                <p>Your one donation can make a difference.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Eligibility Criteria -->
+    <section class="eligibility-section" id="eligibility">
+
+        <div class="eligibility-heading">
+            <p class="tagline">DONOR ELIGIBILITY</p>
+            <h2>Can You Donate Blood?</h2>
+            <p>Review these basic requirements before registering as a donor.</p>
+        </div>
+
+        <div class="eligibility-card">
+
+            <div class="eligibility-card-heading">
+                <div class="eligibility-icon">+</div>
+                <div>
+                    <h3>Eligibility Criteria</h3>
+                    <p>General guidelines for a safe donation.</p>
+                </div>
+            </div>
+
+            <div class="criteria-grid">
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Age:</strong> 17-65 years</p>
+                </div>
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Weight:</strong> Over 50 kg</p>
+                </div>
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Health:</strong> Good overall health with no serious illness history</p>
+                </div>
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Preparation:</strong> Drink water and eat a meal 2 hours before donation</p>
+                </div>
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Donation gap:</strong> Last donation was more than 3 months ago</p>
+                </div>
+
+                <div class="criteria-item">
+                    <span class="criteria-check">✓</span>
+                    <p><strong>Hemoglobin:</strong> Males 13.5 g/dL or higher; females 12.5 g/dL or higher</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+
+        <div class="section-heading">
+
+            <p class="tagline">ABOUT OUR PROJECT</p>
+
+            <h2>Connecting Donors With Those in Need</h2>
+
+            <p>
+                BloodConnect is a platform designed to help people
+                find blood donors based on blood group and city.
+                Our goal is to make donor information easier to access.
+            </p>
+
+        </div>
+
+
+        <!-- Feature Cards -->
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">01</div>
+                <h3>Find Donors</h3>
+                <p>
+                    Search for available blood donors
+                    according to blood group and location.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">02</div>
+                <h3>Register Easily</h3>
+                <p>
+                    Create your donor profile and
+                    share your availability.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">03</div>
+                <h3>Manage Records</h3>
+                <p>
+                    Maintain donor information through
+                    an organized management system.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="cta-section">
+
+        <p>BE THE REASON SOMEONE SMILES</p>
+
+        <h2>Become a Blood Donor Today</h2>
+
+        <p>Your small contribution could make a big difference.</p>
+
+        <a href="{{ url_for('register') }}" class="cta-btn">Register as a Donor</a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h2>Blood<span>Connect</span></h2>
+
+            <p>Connecting blood donors with people in need.</p>
+
+            <p class="copyright">
+                © 2026 BloodConnect | Group 11
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

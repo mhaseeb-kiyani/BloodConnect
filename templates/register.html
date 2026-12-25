@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | BloodConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">BloodConnect</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/search">Find Donors</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <main class="register-section">
+        <div class="register-container">
+
+            <div class="register-heading">
+                <h1>Become a Donor</h1>
+                <p>Register today and become someone's hope.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form id="registerForm"
+                  class="register-form"
+                  action="{{ url_for('register') }}"
+                  method="POST"
+                  novalidate>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@gmail.com"
+                           pattern="[A-Za-z0-9._%+-]+@gmail\.com"
+                           title="Enter a valid Gmail address ending with @gmail.com"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                               placeholder="Create a strong password"
+                               minlength="8" required>
+                        <button type="button" class="password-toggle"
+                                data-password-target="password"
+                                aria-label="Show password"
+                                title="Show password">
+                            <svg class="eye-icon" viewBox="0 0 24 24"
+                                 aria-hidden="true" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <path class="eye-slash" d="M3 3l18 18" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="password-checklist" id="passwordChecklist"
+                         aria-live="polite">
+                        <p>Password must contain:</p>
+                        <ul>
+                            <li data-password-rule="length">At least 8 characters</li>
+                            <li data-password-rule="uppercase">One uppercase letter</li>
+                            <li data-password-rule="lowercase">One lowercase letter</li>
+                            <li data-password-rule="number">One number</li>
+                            <li data-password-rule="special">One special character</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="03001234567"
+                           pattern="03[0-9]{9}"
+                           inputmode="numeric"
+                           title="Enter 11 digits starting with 03"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="blood_group">Blood Group</label>
+                    <select id="blood_group" name="blood_group" required>
+                        <option value="">Select blood group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city"
+                           placeholder="Enter your city" required>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="/login">Login here</a>
+                </p>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 BloodConnect | Developed by Group 11</p>
+    </footer>
+
+    <div class="validation-popup" id="validationPopup" role="dialog"
+         aria-modal="true" aria-labelledby="validationTitle">
+        <div class="validation-popup-content">
+            <div class="validation-icon">!</div>
+            <h2 id="validationTitle">Check your details</h2>
+            <p id="validationMessage"></p>
+            <button type="button" class="validation-ok"
+                    onclick="closeValidationPopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

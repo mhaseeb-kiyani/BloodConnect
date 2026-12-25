@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Portal | BloodConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">BloodConnect</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('search') }}">Find Donors</a>
+            <a href="{{ url_for('donor_dashboard') }}" class="active">Donor Portal</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="donor-dashboard-section">
+        <div class="donor-dashboard-container">
+
+            <div class="donor-welcome">
+                <p class="tagline">DONOR PORTAL</p>
+                <h1>Welcome, {{ donor.name }}</h1>
+                <p>Manage your profile and donation availability.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <section class="donor-summary-grid">
+                <div class="donor-summary-card">
+                    <span>Blood Group</span>
+                    <strong>{{ donor.blood_group }}</strong>
+                </div>
+
+                <div class="donor-summary-card">
+                    <span>City</span>
+                    <strong>{{ donor.city }}</strong>
+                </div>
+
+                <div class="donor-summary-card">
+                    <span>Phone</span>
+                    <strong>{{ donor.phone }}</strong>
+                </div>
+
+                <div class="donor-summary-card availability-card">
+                    <span>Availability</span>
+                    <strong class="availability-status {{ donor.availability|lower }}">
+                        {{ donor.availability }}
+                    </strong>
+                </div>
+            </section>
+
+            <div class="donor-dashboard-grid">
+
+                <section class="donor-dashboard-card">
+                    <h2>My Profile</h2>
+                    <p>Update your contact information.</p>
+
+                    <form action="{{ url_for('update_donor_profile') }}"
+                          method="POST"
+                          class="donor-profile-form">
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="{{ donor.email }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="blood_group">Blood Group</label>
+                            <input type="text" id="blood_group"
+                                   value="{{ donor.blood_group }}" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                   value="{{ donor.phone }}"
+                                   pattern="03[0-9]{9}"
+                                   title="Enter 11 digits starting with 03"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city"
+                                   value="{{ donor.city }}" required>
+                        </div>
+
+                        <button type="submit" class="donor-primary-btn">
+                            Save Profile
+                        </button>
+                    </form>
+                </section>
+
+                <section class="donor-dashboard-card">
+                    <h2>Availability</h2>
+                    <p>Control whether visitors can find you.</p>
+
+                    <form action="{{ url_for('update_donor_portal_availability') }}"
+                          method="POST"
+                          class="donor-availability-form">
+
+                        <label for="availability">Current Status</label>
+                        <select id="availability" name="availability" required>
+                            <option value="Available"
+                                    {% if donor.availability == 'Available' %}selected{% endif %}>
+                                Available
+                            </option>
+                            <option value="Unavailable"
+                                    {% if donor.availability == 'Unavailable' %}selected{% endif %}>
+                                Unavailable
+                            </option>
+                        </select>
+
+                        <button type="submit" class="donor-primary-btn">
+                            Update Availability
+                        </button>
+                    </form>
+
+                    <div class="donor-account-section">
+                        <h3>Account</h3>
+                        <p>Log out from your donor portal.</p>
+                        <a href="{{ url_for('logout') }}" class="donor-logout-btn">
+                            Logout
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 BloodConnect | Developed by Group 11</p>
+    </footer>
+
+</body>
+</html>
